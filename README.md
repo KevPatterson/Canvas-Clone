@@ -165,12 +165,12 @@ La aplicación crea el registro de usuario asociado a la sesión y guarda regist
 
 ## 🔐 Seguridad
 
-**Acción necesaria antes de desplegar:** la ruta `app/api/stickers/route.js` contiene actualmente un valor de API incrustado como alternativa a la variable `FREEPIK_API_KEY`. Ese valor debe considerarse expuesto.
+**Estado de la rama `main`:** la ruta `app/api/stickers/route.js` obtiene actualmente la clave solo desde `process.env.FREEPIK_API_KEY`; ya no contiene un valor alternativo incrustado en el código. Sin embargo, versiones anteriores del archivo publicaron una clave y esa credencial debe considerarse comprometida.
 
-1. Revoca o rota la credencial correspondiente desde el proveedor.
-2. Elimina el valor incrustado del código y utiliza únicamente una variable de entorno del servidor.
-3. Comprueba el historial de Git: eliminar el valor en un commit nuevo no lo elimina de commits anteriores.
-4. Revisa los registros de despliegue y cualquier otro lugar donde la credencial haya sido utilizada.
+1. Revoca o rota la clave desde Freepik antes de volver a utilizar la integración.
+2. Guarda únicamente la nueva clave en la variable de entorno privada `FREEPIK_API_KEY` del servidor.
+3. Recuerda que la corrección de `main` no elimina la clave de commits anteriores ni de clones o forks que ya la contengan.
+4. Revisa los despliegues y registros donde pudo haberse utilizado la credencial anterior.
 
 No copies ni compartas claves de API en issues, documentación o capturas de pantalla.
 
